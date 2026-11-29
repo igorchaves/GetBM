@@ -78,3 +78,15 @@ logs/
 # Diretório gerado pelo Vercel CLI (opcional)
 .vercel/
 
+# Node.js / Frontend
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vite / Frontend
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
