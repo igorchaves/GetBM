@@ -1,3 +1,22 @@
+/*
+ * GETBM2-LEGACY-UI
+ * Status: Descontinuacao planejada.
+ * Escopo: Folhas de estilo do frontend Flask legado.
+ *
+ * Decisao:
+ * - nao migrar estes estilos arquivo por arquivo para o GetBM 2.0;
+ * - utilizar React + TypeScript + Ant Design como base da nova interface;
+ * - utilizar tokens de tema para cores, tipografia, espacamentos,
+ *   radius e demais propriedades visuais compartilhadas;
+ * - criar CSS proprio somente quando houver necessidade especifica
+ *   nao adequadamente atendida pelo design system;
+ * - preservar estes arquivos apenas como referencia historica
+ *   durante a reconstrucao do frontend.
+ *
+ * Fonte: Guia de Prototipacao Figma e Direcao Arquitetural GetBM 2.0.
+ * Acao atual: nao refatorar.
+ */
+
 /* ============================
    IMPORTAÇÃO DE ESTILOS
    Este arquivo centraliza todos os estilos do projeto

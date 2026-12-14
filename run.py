@@ -1,3 +1,26 @@
+# GETBM2-REFACTOR-CRITICAL
+# Status: Pendente
+# Escopo: Entry point legado do backend Flask.
+#
+# Conceito preservavel:
+# - inicializacao simples da aplicacao por create_app().
+#
+# Problemas do legado:
+# - executa migracao automaticamente durante a inicializacao;
+# - depende de auto_migrate.py, ausente na baseline atual;
+# - duplica responsabilidade de migracao existente no create_app();
+# - startup da aplicacao fica acoplado a alteracao do schema.
+#
+# Direcao 2.0:
+# - preservar entry point simples para desenvolvimento;
+# - remover AUTO_MIGRATE do ciclo normal de startup;
+# - executar migrations de forma explicita e versionada;
+# - manter configuracao por ambiente;
+# - revisar entry point conforme a estrutura backend/ definitiva.
+#
+# Acao atual: preservar como referencia;
+# reconstruir durante a fundacao do backend.
+
 import os
 import sys
 import subprocess

@@ -1,3 +1,33 @@
+// GETBM2-LEGACY-REVIEW
+// Status: Pendente
+// Escopo: Perfil, Projetos associados e comportamento visual legado.
+//
+// Conceitos potencialmente preservaveis:
+// - separacao visual entre Perfil e Seguranca;
+// - selecao de Projeto associado;
+// - validacao de confirmacao de senha;
+// - protecao contra remocao de determinado vinculo selecionado.
+//
+// Motivo da revisao:
+// - a interface sera reconstruida em React + TypeScript + Ant Design;
+// - manipulacao direta de DOM nao sera transportada;
+// - Usuario x Projeto passa a representar Acesso ao Projeto;
+// - Projeto padrao e Projeto ativo sao conceitos distintos;
+// - regras de acesso nao podem depender apenas do frontend.
+//
+// Direcao 2.0:
+// - reconstruir comportamento com componentes e estado React;
+// - usar componentes Ant Design para Tabs, Select, Form e confirmacoes;
+// - separar Meu Perfil, Projeto padrao e administracao de acessos;
+// - validar regras definitivas de acesso no backend;
+// - revisar significado historico do radio/grupo selecionado;
+// - nao transportar HTML dinamico via innerHTML;
+// - manter somente validacoes de experiencia no frontend.
+//
+// Pendencia relacionada: L07.
+// Acao atual: preservar como referencia funcional;
+// nao reutilizar diretamente no frontend React.
+
 function abrirAbaPerfil() {
     document.getElementById('abaPerfil').classList.add('active');
     document.getElementById('abaSeguranca').classList.remove('active');

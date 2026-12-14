@@ -1,3 +1,19 @@
+# GETBM2-REFACTOR
+# Status: Pendente
+# Escopo: Modelo Usuario.
+# Motivo: Usuario permanece como entidade global, mas seus vinculos,
+# contexto de Projeto e responsabilidades de autenticacao serao revistos.
+#
+# Direcao 2.0:
+# - preservar o conceito de Usuario global;
+# - revisar relacionamento com Projetos;
+# - suportar Projeto padrao;
+# - separar identidade global de papel contextual no Projeto;
+# - revisar autenticacao somente no recorte correspondente.
+#
+# Pendencia relacionada: L07.
+# Acao atual: preservar conceito; nao refatorar ainda.
+
 from app import db
 class Usuario(db.Model):
     id = db.Column(db.Integer, primary_key=True)

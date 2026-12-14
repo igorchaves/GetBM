@@ -1,3 +1,28 @@
+// GETBM2-REFACTOR
+// Status: Pendente
+// Escopo: Infraestrutura generica de modais do frontend legado.
+//
+// Conceito preservavel:
+// - utilizar dialogos para operacoes contextuais e confirmacoes.
+//
+// Motivo:
+// - abertura, fechamento e tamanho sao controlados manualmente pelo DOM;
+// - React + Ant Design fornecerao componentes proprios para Modal,
+//   Drawer e Popconfirm;
+// - quantidade de campos nao deve definir automaticamente
+//   o componente ou tamanho adequado.
+//
+// Direcao 2.0:
+// - substituir por componentes Ant Design;
+// - utilizar Drawer para formularios e detalhes quando definido pelo Figma;
+// - utilizar Modal/Popconfirm para confirmacoes;
+// - definir dimensoes pelo objetivo e densidade da interface;
+// - tratar abertura, fechamento, loading e erros pelo estado React;
+// - preservar foco, teclado e acessibilidade do componente do design system.
+//
+// Acao atual: preservar apenas como referencia visual;
+// nao transportar a implementacao.
+
 document.addEventListener("DOMContentLoaded", function () {
   const openButtons = document.querySelectorAll("[data-modal-target]");
   const closeButtons = document.querySelectorAll(".modal .close, .modal .btn-secondary");

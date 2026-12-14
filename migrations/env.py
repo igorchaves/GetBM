@@ -1,3 +1,32 @@
+# GETBM2-LEGACY-REVIEW
+# Status: Pendente
+# Escopo: Integracao Alembic / Flask-Migrate.
+#
+# Conceitos potencialmente preservaveis:
+# - integracao das migrations com Flask-SQLAlchemy;
+# - uso do metadata dos models para autogenerate;
+# - suporte a migrations online e offline;
+# - controle para evitar revision vazia quando nao ha alteracao de schema;
+# - migrations executadas de forma transacional.
+#
+# Motivo da revisao:
+# - o modelo persistente do GetBM 2.0 sera reconstruido;
+# - a baseline antiga nao representa o dominio vigente;
+# - a estrutura futura devera posicionar migrations junto ao backend;
+# - compatibilidade deve ser revista conforme as versoes efetivamente
+#   adotadas de Flask-SQLAlchemy, Flask-Migrate e Alembic.
+#
+# Direcao 2.0:
+# - preservar Flask-Migrate/Alembic como tooling;
+# - criar nova baseline versionada a partir dos models GetBM 2.0;
+# - nao recuperar migrations antigas como baseline do novo banco;
+# - nao executar migrations automaticamente no startup;
+# - versionar todas as revisions futuras no Git;
+# - revisar env.py somente quando os novos models forem definidos.
+#
+# Acao atual: preservar como referencia tecnica;
+# nao gerar migration antes do novo modelo persistente.
+
 import logging
 from logging.config import fileConfig
 

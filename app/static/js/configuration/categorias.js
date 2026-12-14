@@ -1,3 +1,37 @@
+// GETBM2-REFACTOR-CRITICAL
+// Status: Pendente
+// Escopo: Interface e operacoes legadas de Categoria.
+//
+// Conceitos potencialmente preservaveis:
+// - consulta do catalogo de Categorias;
+// - cadastro e feedback de estado vazio;
+// - atualizacao da lista apos persistencia.
+//
+// Problemas do legado:
+// - Categorias nao sao filtradas pelo Projeto ativo;
+// - existe exclusao fisica;
+// - nao existe tratamento de Categoria em uso;
+// - nao existe conceito de inativacao;
+// - validacao de campos ocorre apenas na interface;
+// - codigo e nome nao devem ser transportados como contrato
+//   definitivo sem refinamento funcional.
+//
+// Direcao 2.0:
+// - reconstruir em React + TypeScript + Ant Design;
+// - carregar somente Categorias do Projeto ativo;
+// - manter validacoes de experiencia no frontend;
+// - garantir validacoes definitivas na API;
+// - suportar criar, renomear, consultar utilizacao e inativar;
+// - impedir exclusao de Categoria em uso;
+// - preservar Categoria inativa nas USs existentes;
+// - impedir novos vinculos com Categoria inativa;
+// - registrar alteracoes persistidas relevantes no Historico;
+// - substituir manipulacao direta do DOM e alert/confirm
+//   por componentes e estados do Ant Design.
+//
+// Acao atual: preservar como referencia funcional;
+// nao reutilizar diretamente.
+
 document.addEventListener('DOMContentLoaded', function () {
     const codigoInput = document.getElementById('codigo');
     const nomeInput = document.getElementById('nome');

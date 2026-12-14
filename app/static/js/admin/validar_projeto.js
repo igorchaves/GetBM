@@ -1,3 +1,33 @@
+// GETBM2-REFACTOR-CRITICAL
+// Status: Pendente
+// Escopo: Cadastro e validacao legada de Projeto.
+//
+// Conceitos potencialmente preservaveis:
+// - verificacao de unicidade antes da persistencia;
+// - feedback de erro recuperavel;
+// - bloqueio temporario do botao durante o salvamento.
+//
+// Motivo da revisao:
+// - regras definitivas de unicidade e integridade nao podem depender do frontend;
+// - o fluxo legado trabalha com Backlogs e Jornadas,
+//   conceitos que nao representam o dominio vigente;
+// - existe dupla chamada HTTP para validar e depois salvar;
+// - a interface sera reconstruida em React + TypeScript.
+//
+// Direcao 2.0:
+// - reconstruir cadastro com Form do Ant Design;
+// - manter validacoes de experiencia no frontend;
+// - garantir unicidade e integridade definitivamente no backend/banco;
+// - preferir uma unica operacao transacional de criacao;
+// - tratar conflito de unicidade pela API com resposta adequada;
+// - revisar os campos de Projeto conforme o dominio vigente;
+// - eliminar Backlogs/Jornadas como estrutura sem decisao funcional atual;
+// - padronizar loading, erro e sucesso no frontend React;
+// - impedir submissao duplicada durante processamento.
+//
+// Acao atual: preservar apenas conceitos uteis;
+// nao transportar a implementacao atual.
+
 document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById('formProjeto');
     const mensagem = document.getElementById('mensagemProjeto');

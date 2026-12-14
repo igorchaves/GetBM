@@ -1,3 +1,29 @@
+# GETBM2-REFACTOR-CRITICAL
+# Status: Pendente
+# Escopo: Rotas legadas de Projeto.
+#
+# Conceitos potencialmente preservaveis:
+# - validacao de unicidade do Projeto;
+# - uso de transacao com rollback em falha;
+# - validacoes no backend.
+#
+# Motivo da revisao:
+# - Flask nao sera responsavel pela renderizacao HTML no GetBM 2.0;
+# - estas rotas misturam apresentacao, validacao e persistencia;
+# - Backlog e Seguimento nao representam o dominio vigente;
+# - Projeto passa a ser raiz e fronteira de isolamento dos dados.
+#
+# Direcao 2.0:
+# - reconstruir como API REST retornando JSON;
+# - separar regras reutilizaveis quando houver ganho real;
+# - validar contexto e autorizacao por Projeto;
+# - revisar atributos de Projeto conforme o dominio vigente;
+# - substituir exclusao fisica por comportamento aprovado de arquivamento;
+# - preservar integridade transacional;
+# - registrar eventos persistidos relevantes no Historico.
+#
+# Acao atual: preservar como referencia; nao refatorar ainda.
+
 from flask import Blueprint, render_template, request, redirect, url_for, jsonify, flash
 from app.models import Projeto, Backlog, Seguimento
 from sqlalchemy import func

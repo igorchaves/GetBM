@@ -1,3 +1,23 @@
+# GETBM2-LEGACY-REVIEW
+# Status: Pendente
+# Escopo: Modelo e regras legadas de Sprint.
+#
+# Regra preservada:
+# - considerar dias uteis de segunda a sexta-feira.
+#
+# Revisar na implementacao:
+# - forma de calculo da data final;
+# - significado e unidade da duracao;
+# - relacao entre data_inicio, data_fim e duracao;
+# - tratamento de feriados, se aplicavel;
+# - validacao de sobreposicao entre Sprints do mesmo Projeto;
+# - ciclo e situacoes da Sprint;
+# - separacao entre Sprint e Planejamento da US em Sprint.
+#
+# Pendencia relacionada: L06.
+# Acao atual: preservar a regra de dias uteis como referencia;
+# detalhar a regra de negocio antes da nova implementacao.
+
 from datetime import timedelta
 from app import db
 

@@ -1,3 +1,39 @@
+# GETBM2-LEGACY-REVIEW
+# Status: Pendente
+# Escopo: API legada de parametrizacao de Sprint.
+#
+# Conceitos potencialmente reutilizaveis:
+# - endpoints JSON para listar, cadastrar e inativar Sprints;
+# - uso de codigos HTTP;
+# - conversao explicita das datas recebidas;
+# - inativacao logica;
+# - ordenacao por data de inicio.
+#
+# Motivo da revisao:
+# - Sprint deve pertencer ao Projeto ativo;
+# - nao existe validacao de acesso ou autorizacao;
+# - nao existe validacao de sobreposicao;
+# - a API utiliza duracao como entrada sem contrato vigente aprovado;
+# - nao existe Historico;
+# - erros tecnicos sao devolvidos diretamente ao cliente;
+# - nao existe rollback explicito em falha.
+#
+# Direcao 2.0:
+# - avaliar esta estrutura como referencia para a nova API REST;
+# - receber ou resolver o contexto do Projeto com autorizacao;
+# - definir contrato de inicio, termino, duracao e situacao;
+# - preservar dias uteis como segunda a sexta-feira;
+# - validar datas e sobreposicao no mesmo Projeto;
+# - diferenciar inativacao, cancelamento, inicio e encerramento;
+# - registrar eventos funcionais no Historico;
+# - aplicar rollback e respostas de erro padronizadas;
+# - nao retornar str(exception) diretamente ao frontend;
+# - manter Sprint separada do Planejamento da US em Sprint.
+#
+# Pendencias relacionadas: L01 e L06.
+# Acao atual: preservar como referencia tecnica;
+# reconstruir o contrato antes da implementacao.
+
 from flask import Blueprint, request, jsonify
 from app import db
 from app.models import Sprint

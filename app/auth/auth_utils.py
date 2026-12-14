@@ -1,3 +1,43 @@
+# GETBM2-REFACTOR-CRITICAL
+# Status: Pendente
+# Escopo: Protecao de endpoints e recuperacao da identidade autenticada.
+#
+# Conceitos potencialmente preservaveis:
+# - decorator central para exigir autenticacao;
+# - suporte a token em cookie ou Authorization Bearer;
+# - armazenamento da identidade no contexto da requisicao;
+# - retorno HTTP 401 quando a autenticacao e invalida;
+# - separacao entre autenticacao e logica das rotas.
+#
+# Problemas e riscos do legado:
+# - autenticacao nao representa autorizacao por Projeto;
+# - o decorator somente valida o token e libera a operacao;
+# - superusuario e representado por usuario_id=0 fora do banco;
+# - atributo dinamico e gravado diretamente no objeto request;
+# - payload e acessado sem contrato ou validacao adicional;
+# - Usuario pode nao existir, estar inativo ou ter sido removido;
+# - token pode vir simultaneamente de cookie e Authorization;
+# - nao existe tratamento centralizado e padronizado de erros;
+# - nao existe protecao CSRF definida para autenticacao por cookie.
+#
+# Direcao 2.0:
+# - separar autenticacao de autorizacao;
+# - armazenar identidade e contexto somente em flask.g;
+# - validar existencia e situacao do Usuario quando aplicavel;
+# - validar acesso ao Projeto em toda operacao contextual;
+# - suportar papel definido por Usuario + Projeto;
+# - tratar Projeto arquivado como somente consulta;
+# - eliminar o bypass de superusuario com identidade ficticia;
+# - definir uma fonte preferencial de token;
+# - revisar cookie, Bearer, CORS e CSRF em conjunto;
+# - padronizar respostas 401, 403, 404 e demais erros da API;
+# - registrar logs tecnicos sem expor token ou credenciais;
+# - criar testes contra acesso cruzado entre Projetos.
+#
+# Pendencia relacionada: L07.
+# Acao atual: preservar o padrao de decorator;
+# reconstruir autenticacao e autorizacao antes do uso produtivo.
+
 from flask import request, g
 from functools import wraps
 from app.auth.token_service import validar_token

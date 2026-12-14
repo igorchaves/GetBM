@@ -1,3 +1,34 @@
+# GETBM2-REFACTOR-CRITICAL
+# Status: Pendente
+# Escopo: Rotas legadas do catalogo global de Status.
+#
+# Conceitos potencialmente preservaveis:
+# - Status como catalogo global;
+# - endpoints JSON para consulta e manutencao.
+#
+# Motivo da revisao:
+# - o model e as rotas legadas representam somente codigo e nome;
+# - Status possui propriedades funcionais no dominio vigente;
+# - exclusao fisica pode quebrar referencias historicas;
+# - nao ha validacao de autorizacao administrativa;
+# - nao ha validacao de uso, transicao ou impacto nas User Stories;
+# - as rotas misturam apresentacao HTML e API.
+#
+# Direcao 2.0:
+# - reconstruir como API REST de administracao global;
+# - preservar Status como catalogo global;
+# - suportar nome, ordem, ativo, estagio macro,
+#   exige Sprint, permite mover Funcionalidade e implantada;
+# - impedir exclusao fisica quando houver referencias;
+# - avaliar inativacao como comportamento padrao;
+# - validar autorizacao de Administrador global;
+# - registrar alteracoes no Historico administrativo;
+# - nao implementar transicoes ainda nao aprovadas;
+# - padronizar validacoes, transacoes e respostas de erro.
+#
+# Pendencias relacionadas: L01 e L10.
+# Acao atual: preservar conceito; reconstruir posteriormente.
+
 from flask import Blueprint, render_template, request, jsonify
 from app import db
 from app.models import Status

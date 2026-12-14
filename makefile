@@ -1,3 +1,25 @@
+# GETBM2-LEGACY-REVIEW
+# Status: Pendente
+# Escopo: Automacao local de comandos de desenvolvimento.
+#
+# Conceito preservado:
+# - fornecer comandos curtos e padronizados para setup, execucao,
+#   migrations, testes, lint e manutencao do ambiente.
+#
+# Direcao 2.0:
+# - adaptar para estrutura backend/ + frontend/;
+# - suportar Python/Flask e Node/npm;
+# - nao executar migrations automaticamente no startup;
+# - adicionar comandos especificos para frontend e backend;
+# - manter compatibilidade com Windows corporativo;
+# - nao depender de Docker;
+# - evitar comandos destrutivos ou dependentes de ferramentas
+#   Unix quando houver alternativa portavel.
+#
+# Acao atual: preservar como ativo tecnico;
+# revisar na criacao da nova estrutura fisica.
+
+
 # Makefile para projeto Flask com suporte a Unix, CMD e PowerShell
 
 # Caminhos padrão

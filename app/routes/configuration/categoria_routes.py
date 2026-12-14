@@ -1,3 +1,33 @@
+# GETBM2-REFACTOR-CRITICAL
+# Status: Pendente
+# Escopo: Rotas legadas de Categoria.
+#
+# Conceitos potencialmente preservaveis:
+# - endpoints JSON para consulta e cadastro;
+# - Categoria como classificacao da User Story;
+# - uso de transacao para persistencia.
+#
+# Motivo da revisao:
+# - Categoria passa a pertencer obrigatoriamente a um Projeto;
+# - toda operacao deve respeitar o Projeto ativo;
+# - o legado permite exclusao fisica sem verificar utilizacao;
+# - nao ha validacao de autorizacao, unicidade, campos ou referencias;
+# - a rota mistura renderizacao HTML e operacoes de API.
+#
+# Direcao 2.0:
+# - reconstruir como API REST;
+# - filtrar Categorias pelo Projeto ativo;
+# - validar acesso do Usuario ao Projeto;
+# - impedir exclusao de Categoria em uso;
+# - substituir exclusao por inativacao quando aplicavel;
+# - preservar Categoria inativa nas User Stories existentes;
+# - bloquear novos vinculos com Categoria inativa;
+# - registrar criacao, renomeacao e inativacao no Historico;
+# - implementar rollback e respostas de erro padronizadas;
+# - nao expor detalhes tecnicos diretamente na resposta.
+#
+# Acao atual: preservar como referencia; reconstruir posteriormente.
+
 from flask import Blueprint, render_template, request, jsonify
 from app import db
 from app.models.configuration.categorias_model import Categoria  # ajuste conforme o nome real do model

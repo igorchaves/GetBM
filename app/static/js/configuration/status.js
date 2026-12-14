@@ -1,3 +1,35 @@
+// GETBM2-REFACTOR-CRITICAL
+// Status: Pendente
+// Escopo: Interface legada de administracao de Status.
+//
+// Conceito preservado:
+// - Status permanece como catalogo global.
+//
+// Problemas do legado:
+// - estrutura limitada a codigo e nome;
+// - existe exclusao fisica;
+// - nao existem propriedades funcionais do Status;
+// - nao existe tratamento de utilizacao ou impacto nas USs;
+// - nao existe autorizacao administrativa visivel;
+// - validacoes e tratamento de erros sao insuficientes.
+//
+// Direcao 2.0:
+// - reconstruir em React + TypeScript + Ant Design;
+// - manter Status como catalogo global;
+// - suportar propriedades funcionais aprovadas;
+// - revisar necessidade do campo codigo;
+// - tratar ativacao/inativacao preservando referencias;
+// - impedir operacoes que quebrem integridade historica;
+// - manter regras definitivas no backend;
+// - aplicar politica de Administrador global quando definida;
+// - registrar alteracoes administrativas relevantes no Historico;
+// - nao implementar transicoes ainda nao aprovadas;
+// - substituir DOM direto, alert e confirm por componentes React.
+//
+// Pendencias relacionadas: L01 e L10.
+// Acao atual: preservar somente o conceito;
+// reconstruir posteriormente.
+
 document.addEventListener('DOMContentLoaded', function () {
   const codigoInput = document.getElementById('codigoStatus');
   const nomeInput = document.getElementById('nomeStatus');

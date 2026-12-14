@@ -1,3 +1,43 @@
+// GETBM2-LEGACY-REVIEW
+// Status: Pendente
+// Escopo: Interface e regras legadas de parametrizacao de Sprint.
+//
+// Conceitos potencialmente preservaveis:
+// - validacao visual de campos obrigatorios;
+// - referencia de data minima no cadastro;
+// - feedback de estado vazio e erro;
+// - atualizacao da lista apos persistencia;
+// - exibicao de data inicial e final;
+// - comunicacao com API JSON.
+//
+// Regra de negocio ja confirmada:
+// - dias uteis consideram segunda a sexta-feira.
+//
+// Pontos obrigatorios de revisao:
+// - Sprint passa a pertencer obrigatoriamente ao Projeto;
+// - revisar significado e unidade de duracao;
+// - revisar forma de definicao/calculo da data final;
+// - validar sobreposicao com outras Sprints do mesmo Projeto;
+// - definir situacao e ciclo da Sprint;
+// - diferenciar inativacao, cancelamento, inicio e encerramento;
+// - alteracao de Sprint iniciada exige tratamento excepcional;
+// - Sprint encerrada nao deve permitir alteracao comum de datas;
+// - Sprint e Planejamento da US em Sprint permanecem separados;
+// - avaliar regra de data minima para cenarios de cadastro e edicao.
+//
+// Direcao 2.0:
+// - reconstruir com React + TypeScript + Ant Design;
+// - utilizar DatePicker/Form/Table e componentes de feedback;
+// - manter validacoes de experiencia no frontend;
+// - executar validacoes definitivas de periodo no Flask;
+// - registrar eventos relevantes no Historico;
+// - substituir exclusao visual pela operacao de negocio apropriada;
+// - padronizar loading, empty, error e success.
+//
+// Pendencias relacionadas: L01 e L06.
+// Acao atual: preservar regras historicas uteis;
+// detalhar o ciclo antes da nova implementacao.
+
 document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('form-sprint');
   const tabela = document.getElementById('tabela-sprints');

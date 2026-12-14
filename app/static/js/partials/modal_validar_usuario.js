@@ -1,3 +1,33 @@
+// GETBM2-LEGACY-REVIEW
+// Status: Pendente
+// Escopo: Cadastro e validacao legada de Usuario.
+//
+// Conceitos potencialmente preservaveis:
+// - verificar duplicidade de identificacao do Usuario;
+// - apresentar erro recuperavel;
+// - limpar formulario e mensagens ao cancelar;
+// - evitar persistencia quando a validacao falha.
+//
+// Motivo da revisao:
+// - a interface sera reconstruida em React + TypeScript + Ant Design;
+// - a validacao definitiva de unicidade deve ocorrer no backend/banco;
+// - o legado faz uma chamada previa e depois uma segunda submissao;
+// - administracao completa de Usuarios nao pertence ao Incremento 01.
+//
+// Direcao 2.0:
+// - reconstruir formulario com Ant Design Form;
+// - garantir unicidade definitivamente no backend e PostgreSQL;
+// - evitar fluxo verificar-depois-salvar quando uma unica operacao
+//   transacional puder retornar conflito;
+// - tratar conflitos de identificacao por resposta padronizada da API;
+// - controlar reset, loading, sucesso e erro pelo estado React;
+// - revisar campos de Usuario conforme a especificacao futura;
+// - aplicar politica de autorizacao administrativa quando definida.
+//
+// Pendencia relacionada: L07.
+// Acao atual: preservar a intencao funcional;
+// nao reutilizar diretamente a implementacao.
+
 document.getElementById('formUsuario').addEventListener('submit', async function (e) {
     e.preventDefault();
 

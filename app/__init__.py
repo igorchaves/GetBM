@@ -1,3 +1,32 @@
+# GETBM2-REFACTOR-CRITICAL
+# Status: Pendente
+# Escopo: Application Factory e inicializacao do backend legado.
+#
+# Conceitos preservaveis:
+# - Application Factory com create_app();
+# - inicializacao centralizada das extensoes;
+# - configuracao por variaveis de ambiente;
+# - SQLAlchemy;
+# - Flask-Migrate;
+# - registro modular de rotas.
+#
+# Pontos obrigatorios de revisao:
+# - Flask deixara de renderizar templates da interface;
+# - retirar dependencia arquitetural de templates/static;
+# - remover fallback inseguro de SECRET_KEY;
+# - remover migracao automatica durante o startup;
+# - revisar SQLALCHEMY_ECHO para configuracao por ambiente;
+# - separar configuracao de development/test/production;
+# - reorganizar registro das futuras APIs REST;
+# - preparar logging tecnico centralizado;
+# - manter segredos exclusivamente em variaveis de ambiente.
+#
+# Direcao 2.0:
+# preservar create_app(), Flask, SQLAlchemy e Flask-Migrate como
+# candidatos fortes da nova fundacao, reconstruindo a inicializacao
+# conforme a arquitetura definitiva do GetBM 2.0.
+#
+# Acao atual: preservar como referencia; nao refatorar ainda.
 import os
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy

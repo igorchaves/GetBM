@@ -1,3 +1,36 @@
+# GETBM2-LEGACY-REVIEW
+# Status: Pendente
+# Escopo: Usuario, perfil, acesso a Projetos e autenticacao legada.
+#
+# Conceitos potencialmente reutilizaveis:
+# - armazenamento de senha por hash;
+# - identificacao do usuario autenticado;
+# - protecao de operacoes autenticadas;
+# - validacao de confirmacao de senha;
+# - associacao entre Usuario e Projeto;
+# - registro historico de alteracoes relevantes.
+#
+# Motivo da revisao:
+# - Flask deixara de renderizar formularios HTML;
+# - Usuario x Projeto passa a representar Acesso ao Projeto com papel contextual;
+# - Projeto ativo, Projeto padrao e Projetos permitidos possuem responsabilidades distintas;
+# - politica produtiva de autorizacao ainda depende da definicao funcional.
+#
+# Direcao 2.0:
+# - reconstruir operacoes como API REST;
+# - manter Usuario como entidade global;
+# - separar perfil pessoal de administracao de usuarios;
+# - reconstruir acesso ao Projeto com papel contextual;
+# - validar Projeto e autorizacao no backend;
+# - revisar autenticacao/token antes de decidir reaproveitamento;
+# - evitar exclusao fisica quando houver necessidade de preservar historico;
+# - adequar auditoria ao novo modelo de Historico.
+#
+# Pendencia relacionada: L07.
+# Acao atual: preservar regras e solucoes uteis como referencia;
+# nao refatorar ainda.
+
+
 from flask import Blueprint, render_template, request, redirect, url_for, jsonify, flash
 from app.models import Usuario, LogAuditoria, Projeto  
 from app import db

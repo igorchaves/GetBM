@@ -1,3 +1,21 @@
+# GETBM2-REFACTOR
+Status: Documentacao legada.
+
+Este README descreve a estrategia de migrations da versao anterior do GetBM e nao deve ser utilizado como procedimento operacional do GetBM 2.0.
+
+Direcao vigente:
+
+preservar Flask-Migrate e Alembic;
+manter migrations versionadas no Git;
+criar nova baseline a partir do modelo persistente GetBM 2.0;
+revisar migrations geradas antes da aplicacao;
+executar migrations explicitamente;
+nao utilizar AUTO_MIGRATE;
+nao executar alteracoes de schema durante o startup da aplicacao;
+nao reconstruir o schema legado como baseline do GetBM 2.0.
+Acao atual: preservar como referencia ate a criacao da nova estrutura backend/migrations.
+
+
 # 📁 Pasta `migrations/`
 
 Esta pasta contém os arquivos de controle de migrações do banco de dados gerenciados pelo **Flask-Migrate**, que utiliza o **Alembic** como mecanismo de versionamento.

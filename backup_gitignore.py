@@ -1,3 +1,21 @@
+# GETBM2-LEGACY-REVIEW
+# Status: Descontinuacao recomendada.
+# Escopo: Backup auxiliar de arquivos ignorados pelo Git.
+#
+# Motivo:
+# - script criado para uma necessidade operacional do ambiente legado;
+# - pode copiar arquivos locais, ambientes e segredos ignorados;
+# - nao faz parte da arquitetura ou do fluxo funcional do GetBM 2.0.
+#
+# Direcao 2.0:
+# - manter configuracoes reproduziveis pelo repositório;
+# - manter segredos exclusivamente fora do Git;
+# - documentar setup local em vez de copiar arquivos ignorados;
+# - utilizar backup somente por necessidade explicita e fora do fluxo normal.
+#
+# Acao atual: preservar apenas como referencia historica;
+# candidato a remocao na reorganizacao da fundacao.
+
 import os
 import shutil
 from pathlib import Path

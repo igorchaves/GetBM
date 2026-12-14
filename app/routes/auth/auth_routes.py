@@ -1,3 +1,30 @@
+# GETBM2-LEGACY-REVIEW
+# Status: Pendente
+# Escopo: Rotas e fluxo legado de autenticacao.
+#
+# Conceitos potencialmente reutilizaveis:
+# - autenticacao centralizada no backend;
+# - verificacao de senha por hash;
+# - emissao de token apos autenticacao valida;
+# - armazenamento do token em cookie HttpOnly;
+# - endpoint protegido para recuperar o usuario autenticado;
+# - separacao entre rotas, token_service e auth_utils.
+#
+# Pontos obrigatorios de revisao:
+# - remover dependencia de render_template no GetBM 2.0;
+# - revisar ciclo completo do token: expiracao, renovacao e revogacao;
+# - revisar configuracao e seguranca do cookie;
+# - revisar protecao CSRF conforme estrategia de autenticacao adotada;
+# - revisar tratamento do superusuario;
+# - integrar autenticacao futura ao contexto de Projetos permitidos,
+#   Projeto padrao e Projeto ativo;
+# - garantir autorizacao por Projeto em todas as APIs;
+# - definir respostas REST/JSON consistentes.
+#
+# Pendencia relacionada: L07.
+# Acao atual: preservar como referencia tecnica;
+# nao reutilizar automaticamente sem auditoria de seguranca.
+
 from flask import Blueprint, request, jsonify, render_template, make_response
 from werkzeug.security import check_password_hash
 from app.models.admin.usuario_model import Usuario
