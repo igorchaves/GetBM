@@ -1,44 +1,72 @@
 import { useEffect, useState } from 'react'
 import { Alert, Card, Spin, Typography } from 'antd'
 
-type HealthResponse = {
-  application: string
-  service: string
-  status: string
+type DevelopmentProject = {
+  id: string
+  role: 'PO' | 'BA'
+}
+
+type DevelopmentContext = {
+  user: {
+    id: string
+    name: string
+  }
+  projects: DevelopmentProject[]
+  default_project_id: string
 }
 
 function App() {
-  const [health, setHealth] = useState<HealthResponse | null>(null)
+  const [context, setContext] = useState<DevelopmentContext | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const controller = new AbortController()
 
-    async function checkBackend() {
+    async function loadContext() {
       try {
-        const response = await fetch('/api/health', {
+        const response = await fetch('/api/dev/context', {
           signal: controller.signal,
         })
 
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`)
+          throw new Error(
+            response.status === 403
+              ? 'Contexto de desenvolvimento indisponível.'
+              : `Falha ao carregar contexto: HTTP ${response.status}`
+          )
         }
 
-        const data: HealthResponse = await response.json()
+        const data: DevelopmentContext = await response.json()
 
-        if (data.status !== 'ok') {
-          throw new Error('Backend indisponível')
+        if (
+          !data.user?.id ||
+          !data.user?.name ||
+          !Array.isArray(data.projects) ||
+          !data.projects.length ||
+          !data.projects.every(
+            (project) =>
+              typeof project.id === 'string' &&
+              project.id.trim() !== '' &&
+              (project.role === 'PO' || project.role === 'BA')
+          ) ||
+          !data.projects.some(
+            (project) => project.id === data.default_project_id
+          )
+        ) {
+          throw new Error('Contexto recebido é inválido.')
         }
 
-        setHealth(data)
+        if (!controller.signal.aborted) {
+          setContext(data)
+        }
       } catch (err) {
         if (controller.signal.aborted) return
 
         setError(
           err instanceof Error
             ? err.message
-            : 'Erro desconhecido'
+            : 'Erro desconhecido.'
         )
       } finally {
         if (!controller.signal.aborted) {
@@ -47,7 +75,7 @@ function App() {
       }
     }
 
-    checkBackend()
+    loadContext()
 
     return () => controller.abort()
   }, [])
@@ -60,29 +88,56 @@ function App() {
         </Typography.Title>
 
         <Typography.Paragraph>
-          Validação da integração React + Flask REST
+          DEV-US-001 | Contexto controlado de desenvolvimento
         </Typography.Paragraph>
 
         {loading && (
-          <Spin description="Verificando backend..." />
+          <Spin description="Carregando contexto..." />
         )}
 
         {error && (
           <Alert
-            title="Falha na comunicação com o backend"
+            title="Contexto indisponível"
             description={error}
             type="error"
             showIcon
           />
         )}
 
-        {health && (
-          <Alert
-            title="Backend conectado com sucesso"
-            description={`${health.application} | ${health.service} | ${health.status}`}
-            type="success"
-            showIcon
-          />
+        {context && !loading && !error && (
+          <>
+            <Alert
+              title="Contexto carregado com sucesso"
+              type="success"
+              showIcon
+            />
+
+            <Typography.Title level={4} style={{ marginTop: 24 }}>
+              Usuário
+            </Typography.Title>
+
+            <Typography.Paragraph>
+              {context.user.name} ({context.user.id})
+            </Typography.Paragraph>
+
+            <Typography.Title level={4}>
+              Projetos permitidos
+            </Typography.Title>
+
+            {context.projects.map((project) => (
+              <Typography.Paragraph key={project.id}>
+                {project.id} | Papel: {project.role}
+              </Typography.Paragraph>
+            ))}
+
+            <Typography.Title level={4}>
+              Projeto padrão
+            </Typography.Title>
+
+            <Typography.Paragraph>
+              {context.default_project_id}
+            </Typography.Paragraph>
+          </>
         )}
       </Card>
     </main>
